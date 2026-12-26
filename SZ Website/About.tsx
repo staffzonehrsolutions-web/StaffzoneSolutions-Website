@@ -251,8 +251,34 @@ export default function About() {
             </article>
           </div>
 
-          {/* Card Beam 3D Animation Component */}
-          <div style={{ marginTop: "40px" }}>
+          {/* Simple sliding visuals with background and rimming effect removed */}
+          <style>{`
+            .clean-card-beam,
+            .clean-card-beam > div,
+            .clean-card-beam section,
+            .clean-card-beam article {
+              background: transparent !important;
+              border: none !important;
+              box-shadow: none !important;
+              outline: none !important;
+            }
+            .clean-card-beam::before,
+            .clean-card-beam::after,
+            .clean-card-beam *::before,
+            .clean-card-beam *::after {
+              display: none !important;
+              content: none !important;
+              background: none !important;
+              box-shadow: none !important;
+              border: none !important;
+            }
+            .clean-card-beam img {
+              box-shadow: none !important;
+              border: none !important;
+              background: transparent !important;
+            }
+          `}</style>
+          <div className="clean-card-beam" style={{ marginTop: "40px" }}>
             <CardBeam />
           </div>
         </div>
