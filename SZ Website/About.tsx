@@ -276,7 +276,8 @@ export default function About() {
             }
             .car-09 {
               --accent: #02e3f4;
-              --tile-w: clamp(220px, 28vw, 300px);
+              --tile-w: clamp(250px, 31vw, 340px);
+              --tile-h: clamp(210px, 24vw, 260px);
               width: 100%;
               padding: 20px 0 0;
               background: transparent;
@@ -294,7 +295,8 @@ export default function About() {
             .car-09__row {
               list-style: none;
               display: flex;
-              gap: 8px;
+              align-items: stretch;
+              gap: 12px;
               overflow-x: auto;
               scroll-snap-type: x proximity;
               scroll-behavior: smooth;
@@ -317,11 +319,12 @@ export default function About() {
             .car-09__tile a {
               display: block;
               position: relative;
-              border-radius: 6px;
+              height: 100%;
+              border-radius: 10px;
               overflow: hidden;
               text-decoration: none;
-              background: transparent;
-              border: none;
+              background: rgba(11, 27, 51, 0.04);
+              border: 1px solid rgba(11, 27, 51, 0.12);
               box-shadow: none;
             }
             .car-09__tile a:focus-visible {
@@ -329,46 +332,49 @@ export default function About() {
               outline-offset: 2px;
             }
             .car-09__thumb {
-              display: block;
+              display: flex;
+              align-items: center;
+              justify-content: center;
               position: relative;
               width: 100%;
-              aspect-ratio: 16/9;
+              height: var(--tile-h);
+              padding: 8px;
               overflow: hidden;
               background: transparent;
             }
             .car-09__thumb img {
-              position: absolute;
-              inset: 0;
               width: 100%;
               height: 100%;
-              object-fit: cover;
+              object-fit: contain;
+              object-position: center;
+              border-radius: 6px;
               display: block;
             }
             .car-09__tile:hover,
             .car-09__tile:focus-within {
-              transform: scale(1.25);
+              transform: scale(1.16);
               z-index: 3;
             }
             .car-09__tile:hover:first-child,
             .car-09__tile:focus-within:first-child {
               transform-origin: left center;
-              transform: scale(1.25) translateX(2%);
+              transform: scale(1.16) translateX(2%);
             }
             .car-09__tile:hover:last-child,
             .car-09__tile:focus-within:last-child {
               transform-origin: right center;
-              transform: scale(1.25) translateX(-2%);
+              transform: scale(1.16) translateX(-2%);
             }
             .car-09__meta {
               position: absolute;
               left: 0;
               right: 0;
               bottom: 0;
-              padding: 40px 12px 10px;
+              padding: 28px 12px 10px;
               display: flex;
               flex-direction: column;
               gap: 2px;
-              background: linear-gradient(transparent, rgba(0,0,0,.8) 55%, rgba(0,0,0,.92));
+              background: linear-gradient(transparent, rgba(11, 27, 51, 0.82) 55%, rgba(11, 27, 51, 0.95));
               opacity: 0;
               transition: opacity .28s ease .06s;
               pointer-events: none;
@@ -383,7 +389,7 @@ export default function About() {
             .car-09__sub {
               font-size: 10.5px;
               font-weight: 600;
-              color: rgba(255,255,255,.75);
+              color: rgba(255,255,255,.78);
               letter-spacing: 0.02em;
             }
             .car-09__tile:hover .car-09__meta,
@@ -425,7 +431,8 @@ export default function About() {
             }
             @media (max-width: 640px) {
               .car-09 {
-                --tile-w: clamp(180px, 60vw, 240px);
+                --tile-w: clamp(210px, 68vw, 270px);
+                --tile-h: 195px;
               }
               .car-09__nav {
                 display: none;
@@ -460,7 +467,7 @@ export default function About() {
                     <li className="car-09__tile" key={item.title}>
                       <a href="#/">
                         <span className="car-09__thumb">
-                          <img src={item.src} width="640" height="360" alt={item.title} />
+                          <img src={item.src} alt={item.title} />
                         </span>
                         <span className="car-09__meta">
                           <span className="car-09__title">{item.title}</span>
