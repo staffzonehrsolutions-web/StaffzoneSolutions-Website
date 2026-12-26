@@ -1,12 +1,3 @@
-Here is your complete, updated **`About.tsx`** with the **View certificate** link inside the **MSME Certificate** card updated to `/udyam-certificate.pdf` (`target="_blank" rel="noopener noreferrer"`). Everything else—including your styling, layout, and the 7 updated `carouselItems`—is unchanged.
-
-### Steps to apply in GitHub
-
-1. On your open **`About.tsx`** tab, click the **pencil (Edit)** icon in the top-right corner of the code viewer.
-2. Click inside the code box, press **Ctrl + A** (or **Cmd + A**), and paste the code below.
-3. Click **Commit changes...** → **Commit directly to `main`**, wait about a minute for GitHub Actions to finish, and hard-refresh your live site (**Ctrl + Shift + R** / **Cmd + Shift + R**).
-
-```tsx
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, HeartHandshake, Lightbulb, ShieldCheck, Target, UsersRound } from "lucide-react";
 import { Link } from "wouter";
