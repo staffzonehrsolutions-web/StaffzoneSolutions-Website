@@ -57,7 +57,7 @@ function AnimatedStat({ target, suffix, label, detail, index, active }: { target
     return () => { window.clearTimeout(delay); window.cancelAnimationFrame(frame); };
   }, [active, index, target]);
 
-  return <article className={`history-card impact-stat-card ${active ? "impact-stat-card-visible" : ""}`}><div className="history-card-top"><span>0{index + 1}</span></div><div className="impact-stat-number" aria-label={`${target}${suffix} ${label}`}>{value}{suffix}</div><h3>{label}</h3><p>{detail}</p></article>;
+  return <article className={`history-card impact-stat-card ${active ? "impact-stat-card-visible" : ""}`}><div className="history-card-top"><span>0{index + 1}</span></div><div className="impact-stat-number" aria-label={`${target}${suffix}${label}`}>{value}{suffix}</div><h3>{label}</h3><p>{detail}</p></article>;
 }
 
 const foundingMembers = [
@@ -294,7 +294,7 @@ export default function About() {
               <span className="compliance-label">MSME Certificate</span>
               <strong>Udyam Registration: UDYAM-AP-23-0094171</strong>
               <p>Micro enterprise registration under the Ministry of Micro, Small & Medium Enterprises.</p>
-              <a href="/manus-storage/StaffzoneUdyamCertificate_1pg_4c5fed8f.pdf" target="_blank" rel="noreferrer" className="button button-outline">
+              <a href="/udyam-certificate.pdf" target="_blank" rel="noopener noreferrer" className="button button-outline">
                 View certificate <ArrowRight size={16} />
               </a>
             </article>
@@ -389,152 +389,3 @@ export default function About() {
             .car-09__tile:focus-within {
               transform: scale(1.16);
               z-index: 3;
-            }
-            .car-09__tile:hover:first-child,
-            .car-09__tile:focus-within:first-child {
-              transform-origin: left center;
-              transform: scale(1.16) translateX(2%);
-            }
-            .car-09__tile:hover:last-child,
-            .car-09__tile:focus-within:last-child {
-              transform-origin: right center;
-              transform: scale(1.16) translateX(-2%);
-            }
-            .car-09__meta {
-              position: absolute;
-              left: 0;
-              right: 0;
-              bottom: 0;
-              padding: 28px 12px 10px;
-              display: flex;
-              flex-direction: column;
-              gap: 2px;
-              background: linear-gradient(transparent, rgba(11, 27, 51, 0.82) 55%, rgba(11, 27, 51, 0.95));
-              opacity: 0;
-              transition: opacity .28s ease .06s;
-              pointer-events: none;
-            }
-            .car-09__title {
-              font-size: 14px;
-              font-weight: 700;
-              color: #fff;
-              letter-spacing: -0.01em;
-              line-height: 1.2;
-            }
-            .car-09__sub {
-              font-size: 10.5px;
-              font-weight: 600;
-              color: rgba(255,255,255,.78);
-              letter-spacing: 0.02em;
-            }
-            .car-09__tile:hover .car-09__meta,
-            .car-09__tile:focus-within .car-09__meta {
-              opacity: 1;
-            }
-            .car-09__nav {
-              position: absolute;
-              top: 34px;
-              z-index: 4;
-              width: 38px;
-              height: calc(100% - 68px);
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background: rgba(11, 27, 51, 0.55);
-              color: #fff;
-              border: 0;
-              border-radius: 6px;
-              padding: 0;
-              cursor: pointer;
-              font: inherit;
-              opacity: 0;
-              transition: opacity .2s, background .2s;
-            }
-            .car-09__nav--prev { left: 0; }
-            .car-09__nav--next { right: 0; }
-            .car-09__wrap:hover .car-09__nav,
-            .car-09__wrap:focus-within .car-09__nav {
-              opacity: 1;
-            }
-            .car-09__nav:hover {
-              background: rgba(11, 27, 51, 0.85);
-            }
-            .car-09__nav:focus-visible {
-              opacity: 1;
-              outline: 2px solid var(--accent);
-              outline-offset: -4px;
-            }
-            @media (max-width: 640px) {
-              .car-09 {
-                --tile-w: clamp(210px, 68vw, 270px);
-                --tile-h: 195px;
-              }
-              .car-09__nav {
-                display: none;
-              }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .car-09__tile,
-              .car-09__meta,
-              .car-09__row,
-              .car-09__nav {
-                transition: none;
-                scroll-behavior: auto;
-              }
-            }
-          `}</style>
-
-          <div className="car-09" style={{ marginTop: "32px" }} aria-label="Business credentials and highlights">
-            <div className="car-09__wrap">
-              <button
-                type="button"
-                className="car-09__nav car-09__nav--prev"
-                onClick={() => scrollCarousel(-1)}
-                aria-label="Scroll row left"
-              >
-                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                  <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <div className="car-09__edge">
-                <ul ref={carouselRowRef} className="car-09__row" tabIndex={0} role="group" aria-label="Scrollable business credentials">
-                  {carouselItems.map((item) => (
-                    <li className="car-09__tile" key={item.title}>
-                      <a href="#/" title={item.sub} aria-label={item.alt}>
-                        <span className="car-09__thumb">
-                          <img src={item.src} alt={item.alt} />
-                        </span>
-                        <span className="car-09__meta">
-                          <span className="car-09__title">{item.title}</span>
-                          <span className="car-09__sub">{item.sub}</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                type="button"
-                className="car-09__nav car-09__nav--next"
-                onClick={() => scrollCarousel(1)}
-                aria-label="Scroll row right"
-              >
-                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                  <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section ref={valuesRef} className={`section values-section social-values-section ${valuesVisible ? "social-values-visible" : ""}`}><div className="container"><div className="section-kicker">What guides us</div><div className="values-intro"><h2 className="section-heading">Our values are not<br /><span>wallpaper.</span></h2><p className="body-large">They shape how we listen, how we advise, and how we measure the work we put into the world.</p></div><div className="values-grid">{values.map((value, index) => <TypeoutValueCard value={value} index={index} active={valuesVisible} key={value.title} />)}</div></div></section>
-
-      <section ref={statsRef} className={`section timeline-section impact-section ${statsVisible ? "impact-section-visible" : ""}`}><div className="container history-grid"><div className="history-intro"><div className="section-kicker">A little history</div><h2 className="section-heading">Growing with<br /><span>the people.</span></h2><p className="body-large">From a shared idea to an LLP with a growing South India footprint, our journey has always been shaped by relationships, reliability, and the people we support.</p></div><div className="history-cards impact-stats-grid">{impactStats.map((stat, index) => <AnimatedStat key={stat.label} {...stat} index={index} active={statsVisible} />)}</div></div></section>
-
-      <section className="section team-section"><div className="container"><div className="section-header-row"><div><div className="section-kicker">The people behind it</div><h2 className="section-heading">The team behind<br /><span>the opportunity.</span></h2></div><UsersRound className="section-header-icon" size={34} /></div><div className="team-group"><div className="team-group-heading"><span>01</span><h3>Founding Members</h3><p>Leadership and direction for StaffzoneSolutions LLP.</p></div><div className="team-grid team-grid-two">{foundingMembers.map((member) => <div className="team-card" key={member.name}><div className="team-meta"><span className="team-role-label">Founding Member</span><h3>{member.name}</h3><p>{member.role}</p></div></div>)}</div></div><div className="team-group"><div className="team-group-heading"><span>02</span><h3>Key Managerial Personnel (KMP)</h3><p>Operational leadership supporting our organisation and partners.</p></div><div className="team-grid team-grid-two">{corporateTeam.map((member) => <div className="team-card" key={member.name}><div className="team-meta"><span className="team-role-label">KMP</span><h3>{member.name}</h3><p>{member.role}</p></div></div>)}</div></div><div className="team-group"><div className="team-group-heading"><span>03</span><h3>Leaders</h3><p>Focused leaders helping employers and talent move forward.</p></div><div className="team-grid team-grid-two">{leaders.map((member) => <div className="team-card" key={member.name}><div className="team-meta"><span className="team-role-label">Leader</span><h3>{member.name}</h3><p>{member.role}</p></div></div>)}</div></div></div></section>
-
-      <section className="cta-section"><div className="container cta-inner"><div className="cta-mark"><UsersRound size={24} /></div><div><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> Work with us</div><h2>Let&apos;s build something<br /><em>worth being part of.</em></h2></div><Link href="/contact" className="button button-accent cta-button">Get in touch <ArrowRight size={17} /></Link></div></section>
-    </div>
-  );
-}
