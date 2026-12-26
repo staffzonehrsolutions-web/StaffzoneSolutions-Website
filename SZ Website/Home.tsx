@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Compass, Layers3, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Compass, Layers3, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "wouter";
 import CerisePlunge from "./CerisePlunge";
 
@@ -72,6 +72,18 @@ export default function Home() {
           width: 100%;
           height: 100%;
         }
+
+        /* Equal-weight hero action buttons */
+        .hero-actions-equal {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.85rem;
+          align-items: center;
+        }
+        .hero-actions-equal .button {
+          white-space: nowrap;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .home-border-draw::before,
           .home-border-draw::after {
@@ -88,12 +100,10 @@ export default function Home() {
             <div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> The people advantage</div>
             <h1>Better teams.<br /><em>Brighter futures.</em></h1>
             <p className="hero-lede">StaffzoneSolutions connects businesses with the right talent—and helps students and job seekers build careers that move them forward.</p>
-            <div className="hero-actions">
-              <div className="hero-employer-actions">
-                <Link href="/services" className="button button-accent">For employers <ArrowRight size={17} /></Link>
-                <Link href="/internship-application" className="hero-internship-link">Internship Application <ArrowRight size={15} /></Link>
-              </div>
-              <Link href="/careers" className="text-link text-link-light">For job seekers <ChevronRight size={16} /></Link>
+            <div className="hero-actions hero-actions-equal">
+              <Link href="/services" className="button button-accent">For employers <ArrowRight size={17} /></Link>
+              <Link href="/internship-application" className="button button-accent">Internship Application <ArrowRight size={17} /></Link>
+              <Link href="/careers" className="button button-accent">For job seekers <ArrowRight size={17} /></Link>
             </div>
             <div className="hero-note"><span className="note-line" /> Andhra Pradesh roots · National reach</div>
           </div>
