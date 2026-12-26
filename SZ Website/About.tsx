@@ -75,14 +75,13 @@ const leaders = [
 ];
 
 const carouselItems = [
-  { src: "https://picsum.photos/seed/flix-a/640/360", title: "Nightfall", sub: "Series · 2025 · Thriller" },
-  { src: "https://picsum.photos/seed/flix-b/640/360", title: "The Long Coast", sub: "Film · 2024 · Drama" },
-  { src: "https://picsum.photos/seed/flix-c/640/360", title: "Ember", sub: "Series · 2025 · Sci-Fi" },
-  { src: "https://picsum.photos/seed/flix-d/640/360", title: "Static", sub: "Series · 2023 · Mystery" },
-  { src: "https://picsum.photos/seed/flix-e/640/360", title: "Meridian", sub: "Film · 2025 · Adventure" },
-  { src: "https://picsum.photos/seed/flix-f/640/360", title: "Halflight", sub: "Series · 2024 · Horror" },
-  { src: "https://picsum.photos/seed/flix-g/640/360", title: "Undertow", sub: "Film · 2025 · Thriller" },
-  { src: "https://picsum.photos/seed/flix-h/640/360", title: "Blackwater", sub: "Series · 2024 · Crime" },
+  { src: "/my-card-1.png", title: "Highlight 1", sub: "Staffzone Solutions" },
+  { src: "/my-card-2.png", title: "Highlight 2", sub: "Staffzone Solutions" },
+  { src: "/my-card-3.png", title: "Highlight 3", sub: "Staffzone Solutions" },
+  { src: "/my-card-4.png", title: "Highlight 4", sub: "Staffzone Solutions" },
+  { src: "/my-card-5.png", title: "Highlight 5", sub: "Staffzone Solutions" },
+  { src: "/my-card-6.jpg", title: "Highlight 6", sub: "Staffzone Solutions" },
+  { src: "/my-card-7.png", title: "Highlight 7", sub: "Staffzone Solutions" },
 ];
 
 export default function About() {
