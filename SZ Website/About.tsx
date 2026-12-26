@@ -75,13 +75,48 @@ const leaders = [
 ];
 
 const carouselItems = [
-  { src: "/my-card-1.png", title: "Highlight 1", sub: "Staffzone Solutions" },
-  { src: "/my-card-2.png", title: "Highlight 2", sub: "Staffzone Solutions" },
-  { src: "/my-card-3.png", title: "Highlight 3", sub: "Staffzone Solutions" },
-  { src: "/my-card-4.png", title: "Highlight 4", sub: "Staffzone Solutions" },
-  { src: "/my-card-5.png", title: "Highlight 5", sub: "Staffzone Solutions" },
-  { src: "/my-card-6.jpg", title: "Highlight 6", sub: "Staffzone Solutions" },
-  { src: "/my-card-7.png", title: "Highlight 7", sub: "Staffzone Solutions" },
+  {
+    src: "/my-card-1.png",
+    title: "State-Rooted Operations",
+    alt: "Government of Andhra Pradesh regional reference",
+    sub: "Grounded in Andhra Pradesh with regional workforce familiarity.",
+  },
+  {
+    src: "/my-card-2.png",
+    title: "Tax & Statutory Alignment",
+    alt: "Income Tax Department compliance reference",
+    sub: "Operates within standard Indian tax and reporting frameworks.",
+  },
+  {
+    src: "/my-card-3.png",
+    title: "LLP Registration & Governance",
+    alt: "Ministry of Corporate Affairs LLP governance",
+    sub: "Registered LLP entity under the Ministry of Corporate Affairs.",
+  },
+  {
+    src: "/my-card-4.png",
+    title: "Provident Fund Readiness",
+    alt: "EPFO provident fund compliance",
+    sub: "Aligned with Employees' Provident Fund statutory processes.",
+  },
+  {
+    src: "/my-card-5.png",
+    title: "Employee Health Coverage Alignment",
+    alt: "ESIC social security alignment",
+    sub: "Familiar with ESIC social security and compliance workflows.",
+  },
+  {
+    src: "/my-card-6.jpg",
+    title: "GST Registered — 37AFZFS2451K1Z6",
+    alt: "GST registration 37AFZFS2451K1Z6",
+    sub: "Registered for Goods and Services Tax on staffing and HR services.",
+  },
+  {
+    src: "/my-card-7.png",
+    title: "Udyam-Registered Micro Enterprise",
+    alt: "MSME Udyam registration UDYAM-AP-23-0094171",
+    sub: "Certified under Udyam (UDYAM-AP-23-0094171) with MSME credentials.",
+  },
 ];
 
 export default function About() {
@@ -449,7 +484,7 @@ export default function About() {
             }
           `}</style>
 
-          <div className="car-09" style={{ marginTop: "32px" }} aria-label="Highlights">
+          <div className="car-09" style={{ marginTop: "32px" }} aria-label="Business credentials and highlights">
             <div className="car-09__wrap">
               <button
                 type="button"
@@ -462,12 +497,12 @@ export default function About() {
                 </svg>
               </button>
               <div className="car-09__edge">
-                <ul ref={carouselRowRef} className="car-09__row" tabIndex={0} role="group" aria-label="Scrollable highlights">
+                <ul ref={carouselRowRef} className="car-09__row" tabIndex={0} role="group" aria-label="Scrollable business credentials">
                   {carouselItems.map((item) => (
                     <li className="car-09__tile" key={item.title}>
-                      <a href="#/">
+                      <a href="#/" title={item.sub} aria-label={item.alt}>
                         <span className="car-09__thumb">
-                          <img src={item.src} alt={item.title} />
+                          <img src={item.src} alt={item.alt} />
                         </span>
                         <span className="car-09__meta">
                           <span className="car-09__title">{item.title}</span>
